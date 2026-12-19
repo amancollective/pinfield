@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinfield</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="/logo.svg" alt="Pinfield" width="150" height="36" class="logo">
+    <span class="badge" id="demo-badge" hidden>Demo data</span>
+    <span class="agency" id="agency"></span>
+  </header>
+  <p class="banner" id="demo-banner" hidden>No search provider key is set, so scans use made-up businesses around one spot. Add <code>SERPAPI_KEY</code> to scan real businesses. Try adding a client called <b>Maple &amp; Main Dental</b>.</p>
+
+  <main>
+    <section id="list-view">
+      <div class="head-row">
+        <h1>Clients</h1>
+        <button type="button" class="btn primary" id="add">Add a client</button>
+      </div>
+      <p class="muted" id="empty" hidden>No clients yet. Add one to run its first scan.</p>
+      <ul class="clients" id="clients"></ul>
+    </section>
+
+    <section id="form-view" hidden aria-labelledby="form-title">
+      <div class="head-row">
+        <h1 id="form-title">Add a client</h1>
+        <button type="button" class="btn ghost" id="cancel">Back to clients</button>
+      </div>
+      <form id="form" class="card" novalidate>
+        <fieldset>
+          <legend>The business</legend>
+          <label class="field">Find it on Google Maps
+            <span class="inline">
+              <input id="find-q" type="search" placeholder="Business name and town, like Maple &amp; Main Dental Toronto" autocomplete="off">
+              <button type="button" class="btn" id="find">Find</button>
+            </span>
+          </label>
+          <ul class="found" id="found" aria-live="polite"></ul>
+          <div class="grid2">
+            <label class="field">Name on Google Maps<input id="b-name" required maxlength="150"></label>
+            <label class="field">Address<input id="b-address" maxlength="250"></label>
+            <label class="field">Latitude<input id="b-lat" inputmode="decimal" required></label>
+            <label class="field">Longitude<input id="b-lng" inputmode="decimal" required></label>
+          </div>
+          <p class="muted small" id="b-place"></p>
+        </fieldset>
+        <fieldset>
+          <legend>What to scan</legend>
+          <label class="field">Client name, as it shows on the report<input id="name" required maxlength="100"></label>
+          <label class="field">Keywords, one per line<textarea id="keywords" rows="4" placeholder="dentist near me&#10;emergency dentist"></textarea></label>
+          <div class="grid3">
+            <label class="field">Grid<select id="size"><option value="3">3 × 3</option><option value="5">5 × 5</option><option value="7" selected>7 × 7</option><option value="9">9 × 9</option><option value="11">11 × 11</option><option value="13">13 × 13</option></select></label>
+            <label class="field">Distance to the edge (km)<input id="radius" type="number" min="0.2" max="50" step="0.1" value="3"></label>
+            <label class="field">Scan<select id="schedule"><option value="off">Only when I press Scan</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
+          </div>
+          <details>
+            <summary>More settings</summary>
+            <div class="grid3">
+              <label class="field">Map zoom<select id="zoom"></select></label>
+              <label class="field">Language<input id="language" value="en" maxlength="5"></label>
+            </div>
+            <p class="muted small">The zoom is how far in Google Maps is when searching from each point. 13 to 15 suits most towns.</p>
+          </details>
+          <p class="cost" id="cost"></p>
+        </fieldset>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="row">
+          <button type="submit" class="btn primary" id="save">Save client</button>
+          <button type="button" class="btn danger" id="delete" hidden>Delete client</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

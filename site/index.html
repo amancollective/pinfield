@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinfield: local rank grids you host yourself</title>
+  <meta name="description" content="See where a business ranks in Google Maps on every street around it, and send clients a report they understand. Open source, self-hosted, with your own SerpApi key.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Pinfield" width="150" height="36" class="logo">
+    <nav><a href="#how">How it works</a><a href="#host">Host your own</a><a href="https://github.com/amancollective/pinfield">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>See where your clients rank on every street.</h1>
+      <p>Pinfield searches Google Maps for your client's keywords from a grid of points around their business, and turns it into a report they understand. It runs on your own server with your own search key, so there's no per-client fee.</p>
+      <p class="cta"><a class="btn primary" href="example-report.html">See an example report</a><a class="btn" href="https://github.com/amancollective/pinfield#host-your-own">Set up your own</a></p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Add a client.</b> Find the business by name, then add its keywords, like "dentist near me". Pick a grid (3 × 3 up to 13 × 13) and how far it reaches.</li>
+        <li><b>Scan.</b> From each point, Pinfield asks <a href="https://serpapi.com">SerpApi</a> for the Google Maps results a customer standing there would see, and notes where the business comes in the list. Scans can repeat every week or month.</li>
+        <li><b>Send the link.</b> Each client has a private report link: a map of every point, the average rank, the change since last time and who beats them most often. No sign-in needed.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What it costs to run</h2>
+      <p>Pinfield itself is free. Each point and keyword is one search on your SerpApi plan, so a 7 × 7 grid with 3 keywords uses 147 searches a scan. Check SerpApi's current plans for prices. Hosting fits on a small server or a free Render plan.</p>
+      <table>
+        <thead><tr><th>Grid</th><th>Points</th><th>Searches per keyword</th></tr></thead>
+        <tbody><tr><td>5 × 5</td><td>25</td><td>25</td></tr><tr><td>7 × 7</td><td>49</td><td>49</td></tr><tr><td>9 × 9</td><td>81</td><td>81</td></tr><tr><td>13 × 13</td><td>169</td><td>169</td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="host">
+      <h2>Host your own</h2>
+      <p>Pinfield is a small Node.js server with no database: clients and scans are JSON files in one folder. The README has the steps for Render, Docker and your own computer. Without a SerpApi key it runs on made-up demo data, so you can try everything first.</p>
+      <p><a class="btn" href="https://github.com/amancollective/pinfield#host-your-own">Read the setup steps</a></p>
+    </section>
+
+    <section>
+      <h2>Want help?</h2>
+      <p>Pinfield is made by Aman Dudeja. To get it set up for your agency, or local SEO reporting built for your team, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Pinfield is open source under the AGPL-3.0 licence. Google Maps is a trademark of Google LLC; Pinfield isn't made or endorsed by Google.</footer>
+</body>
+</html>

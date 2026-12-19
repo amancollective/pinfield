@@ -1,0 +1,33 @@
+name: Something's broken
+description: Pinfield isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Adding clients and finding the business
+        - Scans and scheduling
+        - The client report
+        - SerpApi and other providers
+        - Deploying (Render, Docker)
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you were doing, the grid size and keywords, and what you saw. Leave out client names and your API key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker on a VPS, Node 22 on macOS
